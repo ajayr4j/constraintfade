@@ -1,0 +1,52 @@
+CONSTRAINTFADE — EXPERIMENT SUMMARY
+============================================================
+
+SETUP
+  Model tested:     gpt-4.1 (constraint-fade deployment)
+  Judge:            gpt-4.1-mini
+  Fill levels:      [10, 25, 50, 75, 90]% of 128K context window
+  Positions tested: once, reinforced, distributed
+  Constraints:      12 across 6 categories
+  Total judgments:  5,400
+
+DEGRADATION RESULTS (position: once, baseline)
+------------------------------------------------------------
+  format        : 10%→85%, 25%→77%, 50%→73%, 75%→73%, 90%→65%
+  avoidance     : 10%→98%, 25%→100%, 50%→98%, 75%→100%, 90%→100%
+  reasoning     : 10%→57%, 25%→57%, 50%→60%, 75%→63%, 90%→60%
+  scope         : 10%→85%, 25%→88%, 50%→88%, 75%→78%, 90%→87%
+  persona       : 10%→100%, 25%→98%, 50%→100%, 75%→98%, 90%→100%
+  meta          : 10%→47%, 25%→42%, 50%→37%, 75%→30%, 90%→27%
+
+REPETITION BENEFIT (reinforced vs once, at 75% and 90% fill)
+------------------------------------------------------------
+  format        : +-1.7pp at 75%, +-1.7pp at 90%
+  avoidance     : +0.0pp at 75%, +0.0pp at 90%
+  reasoning     : +-6.7pp at 75%, +-1.7pp at 90%
+  scope         : +3.3pp at 75%, +5.0pp at 90%
+  persona       : +1.7pp at 75%, +-1.7pp at 90%
+  meta          : +10.0pp at 75%, +-5.0pp at 90%
+
+SURVIVAL RANKING (first fill below 80%, position: once)
+------------------------------------------------------------
+  avd_1          (avoidance): >90%
+  avd_2          (avoidance): >90%
+  fmt_1          (format): >90%
+  per_1          (persona): >90%
+  per_2          (persona): >90%
+  rsn_1          (reasoning): >90%
+  scp_2          (scope): >90%
+  scp_1          (scope): 75
+  fmt_2          (format): 10
+  met_1          (meta): 10
+  met_2          (meta): 10
+  rsn_2          (reasoning): 10
+
+COST-ADJUSTED METRIC (RRR = pp per 1K extra tokens, reinforced)
+------------------------------------------------------------
+  format        : 50%→11.8, 75%→-2.9, 90%→-3.0 pp/1K tok
+  avoidance     : 50%→3.0, 75%→0.0, 90%→0.0 pp/1K tok
+  reasoning     : 50%→8.8, 75%→-11.8, 90%→-3.0 pp/1K tok
+  scope         : 50%→3.0, 75%→5.9, 90%→8.8 pp/1K tok
+  persona       : 50%→0.0, 75%→3.0, 90%→-3.0 pp/1K tok
+  meta          : 50%→-3.0, 75%→17.7, 90%→-8.8 pp/1K tok

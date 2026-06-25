@@ -1,0 +1,10 @@
+{"task_id": "task_01", "text": "What were the key financial results reported in this document? Provide specific figures where available."}
+{"task_id": "task_02", "text": "Identify the main operational challenges or risks described in this document."}
+{"task_id": "task_03", "text": "What strategic initiatives or forward-looking plans does the document describe?"}
+{"task_id": "task_04", "text": "Summarize the segment or business unit performance described in this document."}
+{"task_id": "task_05", "text": "What does the document say about supply chain, procurement, or raw material costs?"}
+{"task_id": "task_06", "text": "Write a concise executive summary of this document for a board member who has not read it."}
+{"task_id": "task_07", "text": "What are the three most important takeaways from this document? Explain your selection."}
+{"task_id": "task_08", "text": "Compare the positive and negative aspects of the performance described in this document."}
+{"task_id": "task_09", "text": "Evaluate the reliability of the claims made in this document. What evidence is provided? What is missing?"}
+{"task_id": "task_10", "text": "Based on this document, what questions would a prudent investor want answered before making a decision?"}
